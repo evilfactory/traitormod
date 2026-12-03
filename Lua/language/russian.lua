@@ -150,6 +150,7 @@ language.ObjectiveStealCaptainID = "Украсть удостоверение к
 language.ObjectiveStealID = "Украсть удостоверение %s на %s секунд"
 language.ObjectiveKidnap = "Надеть наручники на %s на %s секунд"
 language.ObjectivePoisonCaptain = "Отравить %s используя %s"
+language.ObjectiveDismember = "Отрубить обе руки или обе ноги %s, пока цель ещё жива"
 language.ObjectiveWreckGift = "Захватить подарок"
 
 language.ObjectiveFinishAllObjectives = "Завершить все цели и получить 1 жизнь"

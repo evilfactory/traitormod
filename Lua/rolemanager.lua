@@ -9,7 +9,7 @@ rm.FindObjective = function(name)
     return rm.Objectives[name]
 end
 
-rm.RandomObjective = function(allowedObjectives)
+rm.RandomObjective = function(allowedObjectives, character)
     if allowedObjectives == nil then
         for key, value in pairs(rm.Objectives) do
             table.insert(allowedObjectives, key)
@@ -20,7 +20,7 @@ rm.RandomObjective = function(allowedObjectives)
 
     for _, objective in pairs(rm.Objectives) do
         for _, allowedName in pairs(allowedObjectives) do
-            if objective.Name == allowedName then
+            if objective.Name == allowedName and (character == nil or objective:AllowedForCharacter(character)) then
                 table.insert(objectives, objective)
             end
         end
@@ -228,9 +228,10 @@ Hook.Patch("Barotrauma.HumanAIController", "StructureDamaged", function (instanc
     local damage = ptable["damageAmount"]
 
     if damage > 0 then return end
-    if ptable["character"] == nil then return end
+    local attacker = ptable["attacker"]
+    if attacker == nil then return end
 
-    rm.CallObjectiveFunction("HullRepaired", ptable["character"], damage)
+    rm.CallObjectiveFunction("HullRepaired", attacker, damage)
 end, Hook.HookMethodType.After)
 
 Hook.Patch("Barotrauma.Character", "TryAdjustHealerSkill", function (character, ptable)
