@@ -153,6 +153,7 @@ language.ObjectiveStealCaptainID = "Steal the captain's ID."
 language.ObjectiveStealID = "Steal the %s's ID for %s seconds."
 language.ObjectiveKidnap = "Handcuff %s for %s seconds."
 language.ObjectivePoisonCaptain = "Poison %s with %s."
+language.ObjectiveDismember = "Sever both arms or both legs of %s while they are still alive."
 language.ObjectiveWreckGift = "Grab the gift"
 
 language.ObjectiveFinishAllObjectives = "Finish all objectives and gain 1 live."

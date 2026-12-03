@@ -5,6 +5,7 @@ objective.Text = "Complete the objective!"
 objective.AmountPoints = 100
 objective.EndRoundObjective = false
 objective.DontLooseLives = false
+objective.JobFilter = nil
 
 objective.Awarded = false
 
@@ -20,6 +21,13 @@ end
 
 function objective:IsCompleted()
     return true
+end
+
+function objective:AllowedForCharacter(character)
+    if self.JobFilter == nil then return true end
+    if character == nil or character.Info == nil or character.Info.Job == nil then return false end
+
+    return self.JobFilter[character.Info.Job.Prefab.Identifier.Value] == true
 end
 
 function objective:TargetPreference(character) return true end

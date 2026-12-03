@@ -72,7 +72,7 @@ function role:Start()
     for key, value in pairs(toRemove) do table.remove(pool, value) end
 
     for i = 1, math.random(self.MinSubObjectives, self.MaxSubObjectives), 1 do
-        local objective = Traitormod.RoleManager.RandomObjective(pool)
+        local objective = Traitormod.RoleManager.RandomObjective(pool, self.Character)
         if objective == nil then break end
 
         objective = objective:new()

@@ -9,7 +9,7 @@ rm.FindObjective = function(name)
     return rm.Objectives[name]
 end
 
-rm.RandomObjective = function(allowedObjectives)
+rm.RandomObjective = function(allowedObjectives, character)
     if allowedObjectives == nil then
         for key, value in pairs(rm.Objectives) do
             table.insert(allowedObjectives, key)
@@ -20,7 +20,7 @@ rm.RandomObjective = function(allowedObjectives)
 
     for _, objective in pairs(rm.Objectives) do
         for _, allowedName in pairs(allowedObjectives) do
-            if objective.Name == allowedName then
+            if objective.Name == allowedName and (character == nil or objective:AllowedForCharacter(character)) then
                 table.insert(objectives, objective)
             end
         end

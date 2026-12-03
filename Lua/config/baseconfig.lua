@@ -219,7 +219,7 @@ config.RoleConfig = {
     },
 
     Traitor = {
-        SubObjectives = {"StealCaptainID", "Survive", "Kidnap", "PoisonCaptain"},
+        SubObjectives = {"StealCaptainID", "Survive", "Kidnap", "PoisonCaptain", "Dismember"},
         MinSubObjectives = 2,
         MaxSubObjectives = 3,
 
@@ -277,6 +277,10 @@ config.ObjectiveConfig = {
     Kidnap = {
         AmountPoints = 2500,
         Seconds = 100,
+    },
+
+    Dismember = {
+        AmountPoints = 1400,
     },
 
     PoisonCaptain = {

@@ -2,6 +2,7 @@ local objective = Traitormod.RoleManager.Objectives.Objective:new()
 
 objective.Name = "PoisonCaptain"
 objective.RoleFilter = { ["captain"] = true }
+objective.JobFilter = { ["medicaldoctor"] = true }
 objective.AmountPoints = 1600
 
 function objective:Start(target)
@@ -11,7 +12,7 @@ function objective:Start(target)
         return false
     end
 
-    if not self.Character.IsMedic then
+    if not self:AllowedForCharacter(self.Character) then
         Traitormod.Debug("PoisonCaptain is only available for medics.")
         return false
     end
